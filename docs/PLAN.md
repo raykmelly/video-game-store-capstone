@@ -71,4 +71,4 @@ sequenceDiagram
 | Admin-only endpoints | ProductsController in this project |
 
 ## Workflow
-One branch per story. Commit each meaningful piece of work. Put `Closes #<issue number>` in the commit or pull request that finishes a story.
+Commit straight to `main`. Commit each meaningful piece of work. Put `Closes #<issue number>` in the commit that finishes a story.
