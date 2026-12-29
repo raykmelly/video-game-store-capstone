@@ -14,24 +14,30 @@ import java.util.List;
 @CrossOrigin // Lets the website call this API
 public class CategoriesController
 {
-    private CategoryService categoryService;
-    private ProductService productService;
+    // Services
+    private final CategoryService categoryService;
+    private final ProductService productService;
 
-
-    // create an Autowired constructor to inject the categoryService and productService
-
-    // add the appropriate annotation for a get action
-    public List<Category> getAll()
+    // Constructor
+    public CategoriesController(CategoryService categoryService, ProductService productService)
     {
-        // find and return all categories
-        return null;
+        this.categoryService = categoryService;
+        this.productService = productService;
     }
 
-    // add the appropriate annotation for a get action
-    public Category getById(@PathVariable int id)
+    // Get all categories
+    @GetMapping
+    public List<Category> getAllCategories()
     {
-        // get the category by id
-        return null;
+        return categoryService.getAllCategories();
+    }
+
+    // Get category with specific ID
+    @GetMapping("/{id}")
+    public ResponseEntity<Category> getCategoryById(@PathVariable int id)
+    {
+        // return 404 if not found or return the entity if it's found
+        return ResponseEntity.of(categoryService.getCategoryById(id));
     }
 
     // the url to return all products in category 1 would look like this
