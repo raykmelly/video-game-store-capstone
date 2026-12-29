@@ -59,6 +59,8 @@ public class ProductService
         existing.setSubCategory(product.getSubCategory());
         existing.setFeatured(product.isFeatured());
         existing.setImageUrl(product.getImageUrl());
+        //BUG #2: There is no update for the stock
+        existing.setStock(product.getStock());
         return productRepository.save(existing);
     }
 

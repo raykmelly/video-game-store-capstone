@@ -5,43 +5,58 @@ import org.yearup.models.Category;
 import org.yearup.repository.CategoryRepository;
 
 import java.util.List;
+import java.util.Optional;
 
-@Service
+@Service // Tells spring to manage this service as a "bean"
 public class CategoryService
 {
+    // Repository
     private final CategoryRepository categoryRepository;
 
+    // Constructor
     public CategoryService(CategoryRepository categoryRepository)
     {
         this.categoryRepository = categoryRepository;
     }
 
+    // Returns all the categories in the database
     public List<Category> getAllCategories()
     {
-        // get all categories
-        return null;
+        return categoryRepository.findAll();
     }
 
-    public Category getById(int categoryId)
+    // Returns the category by id (if empty then you handle the logic)
+    public Optional<Category> getCategoryById(int id)
     {
-        // get category by id
-        return null;
+        return categoryRepository.findById(id);
     }
 
-    public Category create(Category category)
+    // Create a new category
+    public Category createCategory(Category category)
     {
-        // create a new category
-        return null;
+        category.setCategoryId(0); // 0 means the database picks the ID
+        return categoryRepository.save(category);
     }
 
-    public Category update(int categoryId, Category category)
+    // Updates existing category
+    public Optional<Category> updateCategory(int id, Category category)
     {
-        // update category and return the updated category
-        return null;
+        // 1. No such row? Return an empty box
+        if (!categoryRepository.existsById(id))
+        {
+            return Optional.empty();
+        }
+
+        // 2. Stamp the ID from the URL onto the new data
+        category.setCategoryId(id);
+
+        // 3. Save (updates, because that ID exists), then box the result
+        return Optional.of(categoryRepository.save(category));
     }
 
-    public void delete(int categoryId)
+    // Deletes an existing category
+    public void deleteCategory(int id)
     {
-        // delete category
+        categoryRepository.deleteById(id);
     }
 }
