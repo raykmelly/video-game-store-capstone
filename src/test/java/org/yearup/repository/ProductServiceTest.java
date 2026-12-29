@@ -1,5 +1,7 @@
 package org.yearup.service;
 
+import java.util.Optional;
+
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
@@ -52,5 +54,25 @@ class ProductServiceTest
 
         // Assert: how many products should come back?
         assertEquals(2,result.size());
+    }
+
+    @Test
+    void update_savesNewStock()
+    {
+        // Arrange: what's in the database now, and what the admin sends
+        Product existing = new Product();
+        existing.setStock(50);
+
+        Product incoming = new Product();
+        incoming.setStock(100);
+
+        when(productRepository.findById(1)).thenReturn(Optional.of(existing));
+        when(productRepository.save(existing)).thenReturn(existing);
+
+        // Act: run the update on product 1
+        Product result = productService.update(1, incoming);
+
+        // Assert: the new stock should have been saved
+        assertEquals(100, result.getStock());
     }
 }
